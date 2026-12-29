@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07182e;--card:#0e2747;--ink:#eaf4ff;--cyan:#22c7e8;--line:#24486f}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#123b69,var(--bg) 65%) fixed var(--bg)}
+main{max-width:620px;margin:0 auto;padding:32px 16px}
+header{text-align:center}
+h1{margin:8px 0 0;font-size:2.4rem}
+header p{margin:4px 0 0;color:#a9c4e0}
+form,section{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:12px;margin-top:22px}
+textarea,select,button{width:100%;box-sizing:border-box;font:inherit;padding:11px;border-radius:8px}
+textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-bottom:12px}
+button{background:var(--cyan);color:#04142a;font-weight:700;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{border-left:10px solid #35c46a}
+section.mid{border-left-color:#f2b223}
+section.high{border-left-color:#ef4b4b}
+meter{width:100%;height:20px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="110" height="124" viewBox="0 0 120 136" role="img" aria-label="CyberShield logo">
+      <path d="M60 4 112 22v44c0 32-22 54-52 66C30 120 8 98 8 66V22z" fill="#0e2747" stroke="#22c7e8" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M45 62V50a15 15 0 0 1 30 0v12" fill="none" stroke="#eaf4ff" stroke-width="7"/>
+      <rect x="36" y="60" width="48" height="38" rx="7" fill="#22c7e8"/>
+      <circle cx="60" cy="75" r="6" fill="#07182e"/>
+      <path d="M60 77v11" stroke="#07182e" stroke-width="5"/>
+    </svg>
+    <h1>CyberShield AI</h1>
+    <p>Check a link or message before you trust it.</p>
+  </header>
+  <form method="post">
+    <select name="kind" aria-label="What to check">
+      <option value="url" {% if kind == "url" %}selected{% endif %}>Website link</option>
+      <option value="message" {% if kind == "message" %}selected{% endif %}>SMS or email message</option>
+    </select>
+    <textarea name="text" rows="5" required aria-label="Link or message" placeholder="Paste the link or message here">{{ text }}</textarea>
+    <button>Check now</button>
+  </form>
+  {% if result %}
+  <section class="{{ 'high' if result.score >= 60 else 'mid' if result.score >= 30 else '' }}">
+    <h2>{{ result.verdict }} ({{ result.score }}/100)</h2>
+    <meter min="0" max="100" low="29" high="59" optimum="0" value="{{ result.score }}"></meter>
+    <ul>{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    <p><small>This is an estimate, not a guarantee. Never share your OTP or PIN. To report cyber fraud in India, call 1930 or visit cybercrime.gov.in.</small></p>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
