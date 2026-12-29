@@ -15,7 +15,7 @@ Open http://127.0.0.1:5001
 
 ## Limitations
 The accuracy below is for English SMS spam (UCI SMS Spam Collection), not for Indian phishing or UPI fraud.
-Link checking is rule-based and does not visit the site.
+ˇˇLink checking is rule-based and does not visit the site.
 
 ## Results
 Test model trained on 80% of the UCI data and tested on the other 20%:
@@ -41,3 +41,4 @@ and put the SMSSpamCollection file in the data folder.
 
 ## Future work
 Larger public dataset, accuracy report, ML model for links, browser extension.
+
