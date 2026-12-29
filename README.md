@@ -41,4 +41,15 @@ and put the SMSSpamCollection file in the data folder.
 
 ## Future work
 Larger public dataset, accuracy report, ML model for links, browser extension.
+---
+
+## 📸 Application Screenshots
+
+### 🛡️ CyberShield AI – Live Demo
+![CyberShield Demo](screenshots/cybershield-demo.png)
+
+### 🔍 Phishing Detection Result
+![Detection Result](screenshots/result.png)
+
+---
 
