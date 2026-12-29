@@ -13,9 +13,14 @@ DATA = Path(__file__).parent / "data" / "messages.csv"
 
 def train():
     with open(DATA, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression(C=10))
-    model.fit([r["text"] for r in rows], [int(r["label"]) for r in rows])
+        rows = [(r["text"], int(r["label"])) for r in csv.DictReader(f)]
+    big = DATA.parent / "SMSSpamCollection"
+    if big.exists():
+        lines = big.read_text(encoding="utf-8").splitlines()
+        rows = rows * 20 + [(t, int(l == "spam")) for l, t in (x.split("\t", 1) for x in lines)]
+    model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)),
+                          LogisticRegression(C=10, class_weight="balanced"))
+    model.fit([t for t, _ in rows], [y for _, y in rows])
     return model
 
 
