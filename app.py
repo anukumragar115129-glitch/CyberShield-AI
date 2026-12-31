@@ -16,5 +16,14 @@ def home():
     return render_template("index.html", result=result, text=text, kind=kind)
 
 
+@app.post("/check")
+def check():
+    data = request.get_json(silent=True)
+    link = data.get("url") if isinstance(data, dict) else None
+    if not isinstance(link, str) or not link.strip():
+        return {"error": "Send JSON like {\"url\": \"...\"}"}, 400
+    return check_url(link)
+
+
 if __name__ == "__main__":
     app.run()
