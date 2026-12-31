@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyberShield AI</title>
+<title>ScamCheck</title>
 <style>
-:root{color-scheme:dark;--bg:#07182e;--card:#0e2747;--ink:#eaf4ff;--cyan:#22c7e8;--line:#24486f}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#123b69,var(--bg) 65%) fixed var(--bg)}
+:root{color-scheme:dark;--bg:#0d0f12;--card:#161a20;--ink:#e8eaed;--cyan:#8fa3b8;--line:#2c333d}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#1c222b,var(--bg) 65%) fixed var(--bg)}
 main{max-width:620px;margin:0 auto;padding:32px 16px}
 header{text-align:center}
 h1{margin:8px 0 0;font-size:2.4rem}
-header p{margin:4px 0 0;color:#a9c4e0}
+header p{margin:4px 0 0;color:#9aa3ad}
 form,section{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:12px;margin-top:22px}
 textarea,select,button{width:100%;box-sizing:border-box;font:inherit;padding:11px;border-radius:8px}
 textarea,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-bottom:12px}
@@ -20,19 +20,38 @@ section{border-left:10px solid #35c46a}
 section.mid{border-left-color:#f2b223}
 section.high{border-left-color:#ef4b4b}
 meter{width:100%;height:20px}
+
+form{padding:28px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+textarea,select{background:#0b0d10;border:1px solid #3a424d;border-radius:6px;padding:14px 16px;margin-bottom:16px}
+textarea{min-height:140px;resize:vertical;box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
+textarea::placeholder{color:#6b747f}
+textarea:focus,select:focus{outline:none;border-color:#8fa3b8;box-shadow:0 0 0 3px rgba(143,163,184,.25)}
+button{border-radius:6px;padding:14px;letter-spacing:.03em}
+button:hover{filter:brightness(1.1)}
+
+textarea{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;line-height:1.7;background:#1f252e;border:1px solid #4a5564;border-left:4px solid #8fa3b8}
+textarea::placeholder{color:#8b95a3}
+select,button{font-family:"Avenir Next",system-ui,sans-serif;font-weight:600}
+
+main{max-width:960px}
+@media (min-width:640px){
+form{display:grid;grid-template-columns:235px 1fr 130px;gap:12px;align-items:stretch;padding:18px}
+textarea,select,button{margin:0;height:56px}
+textarea{min-height:56px;padding:13px 14px;font-size:14px}
+}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <svg width="110" height="124" viewBox="0 0 120 136" role="img" aria-label="CyberShield logo">
-      <path d="M60 4 112 22v44c0 32-22 54-52 66C30 120 8 98 8 66V22z" fill="#0e2747" stroke="#22c7e8" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M45 62V50a15 15 0 0 1 30 0v12" fill="none" stroke="#eaf4ff" stroke-width="7"/>
-      <rect x="36" y="60" width="48" height="38" rx="7" fill="#22c7e8"/>
-      <circle cx="60" cy="75" r="6" fill="#07182e"/>
-      <path d="M60 77v11" stroke="#07182e" stroke-width="5"/>
+    <svg width="110" height="124" viewBox="0 0 120 136" role="img" aria-label="ScamCheck logo">
+      <path d="M60 4 112 22v44c0 32-22 54-52 66C30 120 8 98 8 66V22z" fill="#161a20" stroke="#8fa3b8" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M45 62V50a15 15 0 0 1 30 0v12" fill="none" stroke="#e8eaed" stroke-width="7"/>
+      <rect x="36" y="60" width="48" height="38" rx="7" fill="#8fa3b8"/>
+      <circle cx="60" cy="75" r="6" fill="#0d0f12"/>
+      <path d="M60 77v11" stroke="#0d0f12" stroke-width="5"/>
     </svg>
-    <h1>CyberShield AI</h1>
+    <h1>ScamCheck</h1>
     <p>Check a link or message before you trust it.</p>
   </header>
   <form method="post">
