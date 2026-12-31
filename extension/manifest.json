@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "ScamCheck",
+  "version": "0.1",
+  "description": "Right-click a link to check it for scam signs.",
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" }
+}
