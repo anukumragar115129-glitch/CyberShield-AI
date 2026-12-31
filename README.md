@@ -1,127 +1,35 @@
-# 🛡️ CyberShield AI
-### AI-Powered Phishing & Fraud Detection for Links and Messages
+# ScamCheck
 
-CyberShield AI is a web-based security tool designed to help users assess potentially suspicious website links and SMS/email messages before trusting them. It combines visible rule-based indicators with a machine-learning estimate to present an easy-to-understand risk score.
+Checks links and SMS/email messages for scam signs and gives a score out of 100 with reasons.
+It was earlier called CyberShield AI.
+## Why i build this 
+I developed ScamCheck to address the growing problem of online fraud, phishing links, and scam messages. The main objective of this project is to provide users with a simple and reliable way to identify potentially fraudulent SMS messages, emails, and URLs before they cause financial or personal harm.
 
-> **Safety note:** Risk scores are estimates, not guarantees. Never share passwords, OTPs, PINs, or banking details in response to an unsolicited message.
+This project combines automated scam detection and risk scoring to improve digital safety and create awareness about online threats. It also helped me gain practical experience in Python, machine learning, web application development, and cybersecurity.
 
----
+## Run
 
-## ✨ Project Highlights
+    pip install -r requirements.txt
+    flask --app app run --port 5001
 
-- **Two analysis modes:** website links and SMS/email messages.
-- **Risk scoring:** displays a score out of 100 with a Low, Suspicious, or High Risk result.
-- **Link checks:** highlights indicators such as missing HTTPS, unusual hyphen patterns, and bait-style words.
-- **Message checks:** identifies risky terms (for example, requests involving OTP or verification) and displays a model-based similarity estimate.
-- **Visual feedback:** colour-coded result cards and a progress bar make the assessment easy to understand.
-- **Web interface:** simple, dark-themed interface built for quick checks.
+Open http://127.0.0.1:5001
 
-## 🧰 Technology
+## Chrome extension
 
-| Area | Technology / approach |
-|---|---|
-| Backend | Python, Flask |
-| Machine learning | scikit-learn (Logistic Regression appears in the project runtime output) |
-| Frontend | HTML, CSS, JavaScript |
-| Version control | Git and GitHub |
+1. Keep the Flask app running.
+2. Open `chrome://extensions` and turn on Developer mode.
+3. Click "Load unpacked" and choose the `extension` folder.
+4. Right-click a link and choose "Check with ScamCheck".
 
-*Confirm exact versions and additional libraries from your `requirements.txt` before publishing.*
+## Tests
 
-## 🧪 Demonstration & Test Results
+    python -m pytest
 
-The following examples were tested in the running local web application:
+## Model evaluation
 
-| Input example | Result shown | Main indicator |
-|---|---:|---|
-| “Your KYC expired, share OTP now” | **High Risk — 82/100** | Risky terms: `otp`, `kyc` |
-| `http://paypal-login-security.example.com` | **Suspicious — 50/100** | No HTTPS, hyphens, bait-style wording |
-| “Congratulations! You won a free iPhone…” | **High Risk — 100/100** | Risky term: `verify`; high model similarity |
-| Routine meeting reminder | **Low Risk — 6/100** | Low model similarity |
+Download the UCI SMS Spam Collection, put the `SMSSpamCollection` file in `data/`, then run `python evaluate.py`.
+It tests on spam vs normal SMS, which is not the same as phishing.
 
-These are demonstration results from the supplied screenshots, not a formal accuracy benchmark. A low score does not prove that a link or message is safe.
+## Limitations
 
-## 🖼️ Screenshots
-
-### Application interface
-![CyberShield AI homepage](screenshots/app-homepage.png)
-
-### Website link analysis — Suspicious (50/100)
-![Suspicious website link result](screenshots/website-suspicious-50.png)
-
-### Message analysis — High Risk (82/100)
-![KYC and OTP message high-risk result](screenshots/message-high-risk-82.png)
-
-### Message analysis — High Risk (100/100)
-![Prize scam message high-risk result](screenshots/message-high-risk-100.png)
-
-### Message analysis — Low Risk (6/100)
-![Routine message low-risk result](screenshots/message-low-risk-6.png)
-
-### GitHub deployment / push evidence
-![GitHub push and terminal evidence](screenshots/github-terminal-push.png)
-
-## 🚀 Run Locally
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/anukumragar115129-glitch/CyberShield-AI.git
-   cd CyberShield-AI
-   ```
-
-2. Create and activate a virtual environment (recommended):
-
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Start the Flask application:
-
-   ```bash
-   flask --app app run --port 5001
-   ```
-
-5. Open `http://127.0.0.1:5001` in your browser.
-
-*If your repository uses a different entry point or dependency file, adjust these commands to match the files committed to GitHub.*
-
-## 🧭 How It Works
-
-1. Select **Website link** or **SMS or email message**.
-2. Paste the link or message into the input area.
-3. Select **Check now**.
-4. Review the risk category, score, progress bar, and listed indicators.
-5. Use the result as a warning signal and independently verify the sender or website through an official channel.
-
-## ⚠️ Limitations & Responsible Use
-
-- The score is an estimate and can produce false positives or false negatives.
-- HTTPS alone does not mean a website is trustworthy.
-- Attackers can change wording, domains, and techniques to evade detection.
-- Do not use the tool as the only basis for financial, identity, or security decisions.
-- Avoid submitting real personal, financial, or confidential information during testing.
-
-## 🔮 Possible Future Improvements
-
-- Expand and regularly refresh the labelled phishing/scam dataset.
-- Evaluate precision, recall, F1-score, and confusion matrix on a held-out test set.
-- Add URL reputation and domain-age checks using trusted threat-intelligence sources.
-- Add multilingual message analysis and explainable feature summaries.
-- Add automated unit tests, input validation, and deployment configuration.
-
-## 👨‍💻 Repository
-
-**GitHub:** https://github.com/anukumragar115129-glitch/CyberShield-AI
-
----
-
-**Project:** CyberShield AI  
-**Category:** Cybersecurity / Machine Learning / Web Application  
-**Status:** Demonstration build completed and pushed to GitHub
+The score is an estimate. A low score does not mean a link is safe.
